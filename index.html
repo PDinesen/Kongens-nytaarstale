@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Gæt på Kongens nytårstale. Vælg tre ord, følg talen sammen, og se hvem der får flest point.">
+    <meta name="theme-color" content="#162b40">
+    <title>Kongens nytårstale · Ordspillet</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./cast.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Kongens nytårstale – forside">
+        <span class="brand-mark" aria-hidden="true">♔</span>
+        <span>KONGENS NYTÅRSTALE</span>
+      </a>
+      <span class="header-note">Tre ord. Én tale.</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">ÅRETS SIDSTE ORD · JERES BEDSTE GÆT</p>
+        <h1 id="page-title">Hvad siger<br>Kongen i år?</h1>
+        <p class="lead">Saml selskabet. Vælg tre ord hver, og følg med i talen. Jo højere odds på et rigtigt gæt, desto flere point.</p>
+        <p class="disclaimer">Kun for sjov · Ingen penge eller indsatser · Ord og odds fra <a href="https://www.betano.dk/sport/underholdning/turneringer/danmark/190024/">Betano</a>, hentet <time datetime="2026-12-30">30. december 2026</time>. Fast øjebliksbillede, ikke liveodds.</p>
+      </section>
+
+      <p id="storage-status" class="notice" role="status" hidden></p>
+      <noscript><p class="notice error">Slå JavaScript til for at tilføje spillere og tælle point.</p></noscript>
+
+      <section class="panel cast-panel" aria-labelledby="cast-title">
+        <div>
+          <h2 id="cast-title">Stillingen på dit tv</h2>
+          <p id="cast-status" class="status" role="status" aria-live="polite">Forbereder Google Cast …</p>
+        </div>
+        <div class="cast-actions">
+          <button id="cast-score" type="button" class="primary-button" disabled>Cast stillingen</button>
+          <button id="stop-cast" type="button" class="text-button" hidden>Stop casting</button>
+        </div>
+      </section>
+
+      <div class="game-bar">
+        <div><span id="phase" class="badge">FØR TALEN</span><p id="round-status">Tilføj spillerne, før I starter.</p></div>
+        <div class="round-actions">
+          <button id="start-game" type="button" class="primary-button" disabled>Start spillet · lås gæt</button>
+          <button id="reset-game" type="button" class="text-button">Nulstil spil</button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <section class="panel words-panel" aria-labelledby="words-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">01 / ORDENE</p><h2 id="words-title">Vælg dine tre</h2></div>
+            <span id="selection-count" class="selection-count" role="status" aria-live="polite">0 / 3 valgt</span>
+          </div>
+          <p id="words-help" class="section-help">Vælg præcis tre forskellige ord. Flere spillere må gerne vælge de samme ord.</p>
+          <div id="word-list" class="word-grid" role="group" aria-labelledby="words-title" aria-describedby="words-help"></div>
+          <p class="field-help">155 ord og vendinger, gengivet som hos kilden. Rul i listen for at se alle. Hvert valg giver kun point én gang. Spillelederen afgør, om det er sagt; aftal på forhånd, hvordan parenteser og skråstreger tæller.</p>
+          <form id="player-form">
+            <label for="player-name">Spillerens navn</label>
+            <div class="name-row">
+              <input id="player-name" name="player-name" required maxlength="40" autocomplete="off" placeholder="F.eks. Christian">
+              <button type="submit" class="primary-button">Tilføj spiller</button>
+            </div>
+          </form>
+          <p id="form-status" class="status" role="status" aria-live="polite">Vælg ord og tilføj én spiller ad gangen.</p>
+        </section>
+
+        <section class="panel leaderboard-panel" aria-labelledby="leaderboard-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">02 / SELSKABET</p><h2 id="leaderboard-title">Stillingen</h2></div>
+            <span id="player-count" class="selection-count">0 spillere</span>
+          </div>
+          <p class="section-help">Point = summen af oddsene for de ord, der bliver sagt. Ikke et kombinationsodds.</p>
+          <p id="empty-players" class="empty-players">Hvem tør gætte først?<br><span>Tilføj den første spiller for at komme i gang.</span></p>
+          <ol id="leaderboard" class="leaderboard" aria-label="Spillere sorteret efter point"></ol>
+          <p id="score-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Sådan spiller I</h2>
+        <div class="guide-grid">
+          <article><span class="step">01</span><h3>Giv alle tre gæt</h3><p>Brug samme enhed til alle spillere. Vælg tre ord, skriv et navn, og tilføj spilleren. Gættene vises i stillingen.</p></article>
+          <article><span class="step">02</span><h3>Lås, og lyt med</h3><p>Tryk på Start spillet, inden talen begynder. Så er gættene låst. Spillelederen markerer ordene, når de bliver sagt.</p></article>
+          <article><span class="step">03</span><h3>Find aftenens ordmester</h3><p>Stillingen opdateres med det samme. Fjern en forkert markering med et tryk mere. Lige mange point giver en delt placering.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>Kongens nytårstale</span><p>Gemmes kun i denne browser. Uofficielt projekt uden tilknytning til Kongehuset, tv-stationer eller bookmakere.</p></footer>
+  </body>
+</html>

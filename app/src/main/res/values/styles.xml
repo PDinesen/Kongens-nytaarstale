@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.KongensNytaarstale" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#17365D</item>
+        <item name="colorPrimaryDark">#102640</item>
+        <item name="colorAccent">#D5A328</item>
+    </style>
+</resources>

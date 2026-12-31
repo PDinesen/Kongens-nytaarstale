@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Kongens nytårstale</string>
+    <string name="cast">Cast</string>
+    <string name="cast_placeholder">Vælg en Cast-enhed. Afspilning af mediereferencer tilføjes, når appens resultatdata er koblet på.</string>
+</resources>

@@ -2,7 +2,7 @@
 
 (() => {
   // Betano snapshot: 2026-12-30, event 95597589, market 3062545856.
-  // Store hundredths to preserve two-decimal odds and sum scores exactly.
+  // Store hundredths to preserve two-decimal odds and score precision.
   const WORDS = [
     { id: "10816530739", label: "Dronning Mary", odds: 103 },
     { id: "10816530735", label: "Verden", odds: 105 },
@@ -238,6 +238,16 @@
     return { chosen, spokenCount: state.spoken.filter((id) => chosen.has(id)).length };
   }
 
+  function getPlayerScore(player) {
+    const hitOdds = player.picks
+      .filter((id) => state.spoken.includes(id))
+      .map((id) => wordsById.get(id).odds);
+    if (hitOdds.length === 0) return 0;
+    const product = hitOdds.reduce((total, odds) => total * odds, 1);
+    const divisor = Math.pow(100, hitOdds.length - 1);
+    return Math.floor((product + divisor / 2) / divisor);
+  }
+
   function updateWords() {
     const round = getRoundWords();
     const query = nameKey(searchInput.value.trim());
@@ -268,7 +278,7 @@
         odds: wordsById.get(id).odds,
         hit: state.spoken.includes(id)
       })),
-      score: player.picks.reduce((total, id) => total + (state.spoken.includes(id) ? wordsById.get(id).odds : 0), 0)
+      score: getPlayerScore(player)
     })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "da-DK"));
     let rank = 0;
     players.forEach((player, index) => {

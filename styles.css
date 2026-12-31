@@ -22,10 +22,6 @@ h1 { font: 400 clamp(3rem, 6vw, 5rem)/1.07 Georgia, "Times New Roman", serif; le
 .lead { max-width: 560px; font-size: 1.1rem; line-height: 1.7; color: var(--muted); }
 .disclaimer { font-size: .75rem; line-height: 1.7; color: var(--gold); }
 .disclaimer a { color: inherit; }
-.cast-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-.cast-panel h2 { font-size: 1.4rem; }
-.cast-panel .status { margin-top: 10px; }
-.cast-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
 .game-bar { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 23px 0; margin-bottom: 24px; border-block: 1px solid var(--line); }
 .badge { font-size: .65rem; font-weight: 750; letter-spacing: .13em; color: var(--gold); }
 .game-bar p { font-size: .85rem; margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
@@ -98,7 +94,6 @@ footer p { margin: 0; line-height: 1.7; max-width: 650px; }
   h2 { font-size: 1.6rem; }
   .word-button { padding: 12px 10px; font-size: .75rem; }
   .name-row { flex-direction: column; }
-  .cast-panel { align-items: stretch; flex-direction: column; gap: 16px; }
   .guide { margin-top: 38px; padding-bottom: 32px; }
   .guide-grid { grid-template-columns: 1fr; gap: 25px; }
   footer { flex-direction: column; gap: 8px; }

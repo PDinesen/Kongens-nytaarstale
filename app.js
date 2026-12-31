@@ -170,12 +170,12 @@
   const formStatus = document.getElementById("form-status");
   const storageStatus = document.getElementById("storage-status");
   const wordList = document.getElementById("word-list");
+  const searchInput = document.getElementById("word-query");
   const leaderboard = document.getElementById("leaderboard");
   const startButton = document.getElementById("start-game");
   const selected = new Set();
   const wordButtons = new Map();
   let state = { version: 1, started: false, players: [], spoken: [] };
-  let scoreCaster = null;
 
   function showStatus(message, isError = false) {
     formStatus.textContent = message;
@@ -231,23 +231,36 @@
     } catch (error) {
       storageWarning("Spillet kunne ikke gemmes i browseren. I kan fortsætte her, men ændringerne kan gå tabt, når siden lukkes eller genindlæses.", error);
     }
-    if (scoreCaster) scoreCaster.update();
+  }
+
+  function getRoundWords() {
+    const chosen = new Set(state.players.flatMap((player) => player.picks));
+    return { chosen, spokenCount: state.spoken.filter((id) => chosen.has(id)).length };
   }
 
   function updateWords() {
+    const round = getRoundWords();
+    const query = nameKey(searchInput.value.trim());
+    let visibleCount = 0;
     for (const word of WORDS) {
       const button = wordButtons.get(word.id);
+      button.hidden = state.started ? !round.chosen.has(word.id) : !nameKey(word.label).includes(query);
+      if (!button.hidden) visibleCount++;
       const active = state.started ? state.spoken.includes(word.id) : selected.has(word.id);
       button.setAttribute("aria-pressed", String(active));
       button.disabled = !state.started && selected.size === 3 && !active;
       button.setAttribute("aria-label", `${word.label}, odds ${formatOdds(word.odds)}${state.started ? (active ? ", sagt i talen" : ", ikke sagt endnu") : ""}`);
     }
+    wordList.hidden = visibleCount === 0;
+    document.getElementById("search-status").textContent = visibleCount === 0
+      ? "Ingen ord matcher din søgning."
+      : `${visibleCount} af ${WORDS.length} ord`;
     document.getElementById("selection-count").textContent = state.started
-      ? `${state.spoken.length} / ${WORDS.length} sagt`
+      ? `${round.spokenCount} / ${round.chosen.size} sagt`
       : `${selected.size} / 3 valgt`;
   }
 
-  function getScoreboard() {
+  function getRankedPlayers() {
     const players = state.players.map((player) => ({
       name: player.name,
       picks: player.picks.map((id) => ({
@@ -262,14 +275,14 @@
       if (index === 0 || player.score !== players[index - 1].score) rank = index + 1;
       player.rank = rank;
     });
-    return { started: state.started, spokenCount: state.spoken.length, totalWords: WORDS.length, players };
+    return players;
   }
 
   function renderLeaderboard() {
     leaderboard.replaceChildren();
     document.getElementById("empty-players").hidden = state.players.length > 0;
     document.getElementById("player-count").textContent = `${state.players.length} ${state.players.length === 1 ? "spiller" : "spillere"}`;
-    const ranked = getScoreboard().players;
+    const ranked = getRankedPlayers();
     ranked.forEach((player) => {
       const item = document.createElement("li");
       item.className = "player-card";
@@ -312,7 +325,7 @@
       leaderboard.append(item);
     });
     document.getElementById("score-status").textContent = state.started
-      ? `${state.spoken.length} ord markeret. ${ranked.filter((player) => player.score === ranked[0].score).map((player) => player.name).join(", ")} fører med ${formatOdds(ranked[0].score)} point.`
+      ? `${getRoundWords().spokenCount} ord markeret. ${ranked.filter((player) => player.score === ranked[0].score).map((player) => player.name).join(", ")} fører med ${formatOdds(ranked[0].score)} point.`
       : "";
   }
 
@@ -323,14 +336,23 @@
       : "Tilføj spillerne, før I starter.";
     document.getElementById("words-title").textContent = state.started ? "Hvilke ord bliver sagt?" : "Vælg dine tre";
     document.getElementById("words-help").textContent = state.started
-      ? "Tryk på et ord, når det bliver sagt. Tryk igen for at fjerne markeringen."
+      ? "Kun spillernes valgte ord vises. Tryk på et ord, når det bliver sagt, og igen for at fjerne markeringen."
       : "Vælg præcis tre forskellige ord. Flere spillere må gerne vælge de samme ord.";
+    document.getElementById("word-list-help").textContent = state.started
+      ? "Hvert valgt ord vises én gang, også når flere spillere har valgt det. Spillelederen afgør, om ordet er sagt."
+      : "155 ord og vendinger, gengivet som hos kilden. Søg eller rul i listen for at finde ord. Hvert valg giver kun point én gang. Spillelederen afgør, om det er sagt; aftal på forhånd, hvordan parenteser og skråstreger tæller.";
+    document.getElementById("word-search").hidden = state.started;
     form.hidden = state.started;
     startButton.hidden = state.started;
     startButton.disabled = state.players.length === 0;
     updateWords();
     renderLeaderboard();
   }
+
+  searchInput.addEventListener("input", () => {
+    wordList.scrollTop = 0;
+    updateWords();
+  });
 
   for (const word of WORDS) {
     const button = document.createElement("button");
@@ -386,6 +408,7 @@
     state.players.push({ name, picks: [...selected] });
     selected.clear();
     nameInput.value = "";
+    searchInput.value = "";
     save();
     render();
     showStatus(`${name} er tilføjet med tre gæt. Klar til næste spiller.`);
@@ -399,10 +422,11 @@
       return;
     }
     state.started = true;
+    searchInput.value = "";
     save();
     render();
     showStatus("God fornøjelse! Spillelederen kan nu markere de ord, der bliver sagt.");
-    wordButtons.get(WORDS[0].id).focus();
+    wordList.querySelector("button:not([hidden])").focus();
   });
 
   document.getElementById("reset-game").addEventListener("click", () => {
@@ -410,6 +434,7 @@
     state = { version: 1, started: false, players: [], spoken: [] };
     selected.clear();
     nameInput.value = "";
+    searchInput.value = "";
     nameInput.setCustomValidity("");
     save();
     render();
@@ -418,6 +443,5 @@
 
   load();
   render();
-  scoreCaster = window.createScoreCaster(getScoreboard);
   if (state.started) showStatus("Det gemte spil er indlæst. Fortsæt med at markere ordene fra talen.");
 })();

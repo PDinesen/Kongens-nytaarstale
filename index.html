@@ -7,7 +7,6 @@
     <meta name="theme-color" content="#162b40">
     <title>Kongens nytårstale · Ordspillet</title>
     <link rel="stylesheet" href="./styles.css">
-    <script src="./cast.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -29,17 +28,6 @@
       <p id="storage-status" class="notice" role="status" hidden></p>
       <noscript><p class="notice error">Slå JavaScript til for at tilføje spillere og tælle point.</p></noscript>
 
-      <section class="panel cast-panel" aria-labelledby="cast-title">
-        <div>
-          <h2 id="cast-title">Stillingen på dit tv</h2>
-          <p id="cast-status" class="status" role="status" aria-live="polite">Forbereder Google Cast …</p>
-        </div>
-        <div class="cast-actions">
-          <button id="cast-score" type="button" class="primary-button" disabled>Cast stillingen</button>
-          <button id="stop-cast" type="button" class="text-button" hidden>Stop casting</button>
-        </div>
-      </section>
-
       <div class="game-bar">
         <div><span id="phase" class="badge">FØR TALEN</span><p id="round-status">Tilføj spillerne, før I starter.</p></div>
         <div class="round-actions">
@@ -55,8 +43,13 @@
             <span id="selection-count" class="selection-count" role="status" aria-live="polite">0 / 3 valgt</span>
           </div>
           <p id="words-help" class="section-help">Vælg præcis tre forskellige ord. Flere spillere må gerne vælge de samme ord.</p>
+          <div id="word-search">
+            <label for="word-query">Søg efter ord</label>
+            <input id="word-query" type="search" placeholder="F.eks. dronning eller fællesskab" autocomplete="off" aria-controls="word-list" aria-describedby="search-status">
+            <p id="search-status" class="field-help" role="status" aria-live="polite"></p>
+          </div>
           <div id="word-list" class="word-grid" role="group" aria-labelledby="words-title" aria-describedby="words-help"></div>
-          <p class="field-help">155 ord og vendinger, gengivet som hos kilden. Rul i listen for at se alle. Hvert valg giver kun point én gang. Spillelederen afgør, om det er sagt; aftal på forhånd, hvordan parenteser og skråstreger tæller.</p>
+          <p id="word-list-help" class="field-help">155 ord og vendinger, gengivet som hos kilden. Søg eller rul i listen for at finde ord. Hvert valg giver kun point én gang. Spillelederen afgør, om det er sagt; aftal på forhånd, hvordan parenteser og skråstreger tæller.</p>
           <form id="player-form">
             <label for="player-name">Spillerens navn</label>
             <div class="name-row">
@@ -82,8 +75,8 @@
       <section class="guide" aria-labelledby="guide-title">
         <h2 id="guide-title">Sådan spiller I</h2>
         <div class="guide-grid">
-          <article><span class="step">01</span><h3>Giv alle tre gæt</h3><p>Brug samme enhed til alle spillere. Vælg tre ord, skriv et navn, og tilføj spilleren. Gættene vises i stillingen.</p></article>
-          <article><span class="step">02</span><h3>Lås, og lyt med</h3><p>Tryk på Start spillet, inden talen begynder. Så er gættene låst. Spillelederen markerer ordene, når de bliver sagt.</p></article>
+          <article><span class="step">01</span><h3>Giv alle tre gæt</h3><p>Brug samme enhed til alle spillere. Find ord med søgefeltet, vælg tre, skriv et navn, og tilføj spilleren. Gættene vises i stillingen.</p></article>
+          <article><span class="step">02</span><h3>Lås, og lyt med</h3><p>Tryk på Start spillet, inden talen begynder. Så er gættene låst, og kun spillernes valgte ord vises. Spillelederen markerer ordene, når de bliver sagt.</p></article>
           <article><span class="step">03</span><h3>Find aftenens ordmester</h3><p>Stillingen opdateres med det samme. Fjern en forkert markering med et tryk mere. Lige mange point giver en delt placering.</p></article>
         </div>
       </section>
